@@ -1,0 +1,120 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Card - Componentized</title>
+    <style>
+      .card {
+        width: 300px;
+        margin: 0 0 16px auto;
+      }
+      .pricing {
+        background: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding: 16px;
+        border-radius: 8px;
+      }
+      .title {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .price {
+        color: green;
+        font-size: 18px;
+        margin: 4px 0 12px;
+      }
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 8px;
+      }
+      .features li {
+        padding: 6px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .btn {
+        background: blue;
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      // Reusable sub-components (vanilla JS)
+      function Title(text) {
+        const h = document.createElement("h2");
+        h.className = "title";
+        h.textContent = text;
+        return h;
+      }
+
+      function Price(text) {
+        const p = document.createElement("p");
+        p.className = "price";
+        p.textContent = text;
+        return p;
+      }
+
+      function Features(items) {
+        const ul = document.createElement("ul");
+        ul.className = "features";
+        items.forEach((it) => {
+          const li = document.createElement("li");
+          li.textContent = it;
+          ul.appendChild(li);
+        });
+        return ul;
+      }
+
+      function Card({ title, price, features }) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "pricing";
+        // Build structure
+        const titleEl = Title(title);
+        const priceEl = Price(price);
+        const featuresEl = Features(features);
+
+        wrapper.appendChild(
+          titleEl.parentElement ? titleEl.parentElement : titleEl
+        ); // safe, but titleEl is h2
+        // Fix: simply append elements in order
+        wrapper.innerHTML = ""; // clear any prior
+        wrapper.appendChild(titleEl);
+        wrapper.appendChild(priceEl);
+        wrapper.appendChild(featuresEl);
+
+        // Button
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.type = "button";
+        btn.textContent = "Start Trial";
+        wrapper.appendChild(btn);
+
+        // wrap in container div for styling
+        const card = document.createElement("div");
+        card.className = "card";
+        card.appendChild(wrapper);
+        return card;
+      }
+
+      // Example usage
+      const app = document.getElementById("app");
+      const myCard = Card({
+        title: "Basic Plan",
+        price: "$9.99 / month",
+        features: ["1 GB Storage", "Basic Support", "All Core Features"],
+      });
+      app.appendChild(myCard);
+    </script>
+  </body>
+</html>
